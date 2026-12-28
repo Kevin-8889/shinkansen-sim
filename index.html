@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>新幹線運轉士</title>
+<meta name="claude:search" content="Shinkansen bullet train driving simulator in Traditional Chinese (新幹線運轉士 模擬駕駛遊戲). A 3D browser game: pick one of eight Japanese Shinkansen lines on a ticket, then drive with two mouse levers, follow ATC speed limits and stop precisely at each station. Day, sunset, night, rain and snow; cab, chase, trackside and window views.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0f3f7d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<canvas id="gl"></canvas>
+<div id="frame"><i></i><i></i></div>
+<div id="flash"></div>
+
+<main id="menu">
+  <header><h1>新幹線運轉士</h1><p>選一張車票，親手把列車開到終點</p></header>
+  <nav id="lines" aria-label="路線"></nav>
+  <section id="ticket">
+    <div class="tk-top"><b id="tkSvc"></b><span id="tkLine"></span></div>
+    <div class="tk-od">
+      <label>出發站<select id="fFrom"></select><small id="kFrom"></small></label>
+      <button id="swap" title="對調起訖站" aria-label="對調起訖站">▶</button>
+      <label>終點站<select id="fTo"></select><small id="kTo"></small></label>
+    </div>
+    <div class="tk-info" id="tkInfo"></div>
+    <div class="opts">
+      <fieldset><legend>列車</legend><div id="oSvc"></div></fieldset>
+      <fieldset><legend>時段</legend><div id="oTime"></div></fieldset>
+      <fieldset><legend>天氣</legend><div id="oWx"></div></fieldset>
+      <fieldset><legend>距離</legend><div id="oReal"></div></fieldset>
+      <fieldset><legend>突發狀況</legend><div id="oEvt"></div></fieldset>
+      <fieldset><legend>畫質</legend><div id="oQ"></div></fieldset>
+    </div>
+    <div class="tk-go"><button id="go">發車</button><button id="howBtn" class="ghost">操作說明</button><span id="best"></span></div>
+  </section>
+</main>
+
+<div id="hud">
+  <div id="plate"><div class="pl-a"><span id="hSvc"></span><b id="hNext"></b><small id="hKana"></small></div><div class="pl-b"><div><small>距離</small><b id="hDist"></b></div><div><small>到站</small><b id="hArr"></b></div><div><small>現在</small><b id="hNow"></b></div><div><small id="hLateL">預估</small><b id="hLate"></b></div></div></div>
+  <div id="tools">
+    <button data-a="view">視角</button><button data-a="speed" id="bSpeed">1 倍速</button><button data-a="auto" id="bAuto">自動</button><button data-a="sound" id="bSound">聲音</button><button data-a="full">全螢幕</button><button data-a="pause">暫停</button>
+  </div>
+  <button id="cue"></button>
+  <div id="msg" role="status"></div>
+  <div id="sub"></div>
+  <div class="lever" id="lvB"><h3>煞車</h3><div class="tr"><div class="ticks"></div><div class="kn"><b></b></div></div></div>
+  <div id="desk">
+    <canvas id="meter"></canvas><canvas id="graph"></canvas>
+    <div id="btns"><button data-a="cruise" id="bCruise">定速</button><button data-a="horn">鳴笛</button><button data-a="eb" id="bEB">緊急煞車</button></div>
+  </div>
+  <div class="lever" id="lvP"><h3>動力</h3><div class="tr"><div class="ticks"></div><div class="kn"><b></b></div></div></div>
+</div>
+
+<div id="card"></div>
+<dialog id="dlg"></dialog>
+<noscript>這個遊戲需要開啟 JavaScript。</noscript>
+<script src="three.min.js"></script>
+<script src="data.js"></script>
+<script src="sim.js"></script>
+<script src="world.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
